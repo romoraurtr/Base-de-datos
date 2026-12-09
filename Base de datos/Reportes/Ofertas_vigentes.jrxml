@@ -1,0 +1,128 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Simple_Blue" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="17ef0f67-9f55-427b-a795-1026d58e8e8d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ProyectoBD"/>
+	<query language="SQL"><![CDATA[SELECT o.id_oferta,
+       o.fechainicio,
+       NVL(TO_CHAR(o.fechafinal, 'DD/MM/YYYY'), 'Indefinida') AS fechafinal,
+       o.descuento,
+       NVL((SELECT 'Tienda ' || t.id_tienda || ' - ' || ci.nombre
+            FROM tiendas t, ciudades ci
+            WHERE t.id_tienda = o.id_tienda
+              AND t.id_pais = ci.id_pais
+              AND t.id_ciudad = ci.id_ciudad),
+           'Todas las tiendas') AS alcance_tienda,
+       NVL((SELECT cat.nombre
+            FROM categorias cat
+            WHERE cat.id_categorias = o.id_categoria),
+           'Todas las categorias') AS alcance_categoria
+FROM ofertas o
+WHERE TRUNC(o.fechainicio) <= TRUNC(SYSDATE)
+  AND (o.fechafinal IS NULL OR TRUNC(o.fechafinal) >= TRUNC(SYSDATE))
+ORDER BY o.fechainicio ASC]]></query>
+	<field name="ID_OFERTA" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ID_OFERTA"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_OFERTA"/>
+	</field>
+	<field name="FECHAINICIO" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="FECHAINICIO"/>
+		<property name="com.jaspersoft.studio.field.label" value="FECHAINICIO"/>
+	</field>
+	<field name="FECHAFINAL" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="FECHAFINAL"/>
+		<property name="com.jaspersoft.studio.field.label" value="FECHAFINAL"/>
+	</field>
+	<field name="DESCUENTO" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="DESCUENTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="DESCUENTO"/>
+	</field>
+	<field name="ALCANCE_TIENDA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ALCANCE_TIENDA"/>
+		<property name="com.jaspersoft.studio.field.label" value="ALCANCE_TIENDA"/>
+	</field>
+	<field name="ALCANCE_CATEGORIA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ALCANCE_CATEGORIA"/>
+		<property name="com.jaspersoft.studio.field.label" value="ALCANCE_CATEGORIA"/>
+	</field>
+	<background/>
+	<title height="72">
+		<element kind="frame" uuid="6eeca80a-3ff1-4df1-80fb-a87598971e00" x="-20" y="-20" width="595" height="92" forecolor="#FFDB00" backcolor="#0058A3" mode="Opaque">
+			<element kind="staticText" uuid="47c6750c-edc0-4db8-ad4d-7aed8306fa01" x="20" y="20" width="234" height="43" forecolor="#FFDB00" fontSize="34.0" bold="true">
+				<text><![CDATA[IKEA]]></text>
+			</element>
+			<element kind="staticText" uuid="825b04b3-36f0-482a-acda-de24a08c7683" x="84" y="63" width="120" height="20" forecolor="#FFDB00" fontSize="14.0" bold="false" hTextAlign="Right">
+				<text><![CDATA[Ofertas vigentes]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="13"/>
+	<columnHeader height="21">
+		<element kind="line" uuid="6788a084-bcfc-40c8-8a4e-fb77218ec65e" x="-20" y="20" width="595" height="1" forecolor="#666666"/>
+		<element kind="staticText" uuid="3963ee9a-bc46-4f05-8349-0062be52009d" x="0" y="0" width="92" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="75f4c34f-8dfc-407e-aedd-001fbff53412"/>
+			<text><![CDATA[ID_OFERTA]]></text>
+		</element>
+		<element kind="staticText" uuid="8000c7ae-6e78-4ebd-9823-5eb640c6af3b" x="92" y="0" width="78" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="109116ff-4621-4599-a492-0872711c18e9"/>
+			<text><![CDATA[FECHAIN]]></text>
+		</element>
+		<element kind="staticText" uuid="e7db2181-46ef-4c66-9bcd-0c4e5c28ac3b" x="170" y="0" width="92" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c41e8648-dfd6-4faa-a1e4-b6e0002fb701"/>
+			<text><![CDATA[FECHAFIN]]></text>
+		</element>
+		<element kind="staticText" uuid="cfafb459-1a3c-4f6c-ae48-6af87fab732f" x="262" y="0" width="106" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3f386003-082b-42ef-a1a9-82a7bca8e132"/>
+			<text><![CDATA[DESCUENTO]]></text>
+		</element>
+		<element kind="staticText" uuid="83fd549c-cdaf-4024-b0bb-f3e11fbb90e8" x="368" y="0" width="92" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="095c15be-4212-4f17-b7fa-adc79cd9077a"/>
+			<text><![CDATA[TIENDA]]></text>
+		</element>
+		<element kind="staticText" uuid="e7d9cbc8-9c7a-4899-8893-c51445ad0c67" x="460" y="0" width="92" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="176801f1-bd2d-48bb-9280-907848f8e08f"/>
+			<text><![CDATA[CATEGORIA]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="line" uuid="da4f3ff3-2d38-46c3-9a2a-a7ccdb8d2d4b" x="0" y="19" width="555" height="1" positionType="FixRelativeToBottom"/>
+			<element kind="textField" uuid="2b6d3ecc-98e9-45e3-be30-9d8b0c798b69" x="0" y="0" width="92" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="75f4c34f-8dfc-407e-aedd-001fbff53412"/>
+				<expression><![CDATA[$F{ID_OFERTA}]]></expression>
+			</element>
+			<element kind="textField" uuid="9fcf7ad5-aa6b-4c2f-86f1-d6c194eaca5e" x="92" y="0" width="78" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="109116ff-4621-4599-a492-0872711c18e9"/>
+				<expression><![CDATA[$F{FECHAINICIO}]]></expression>
+			</element>
+			<element kind="textField" uuid="2e1ed172-a136-48d7-a2e4-727b320848c4" x="170" y="0" width="92" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c41e8648-dfd6-4faa-a1e4-b6e0002fb701"/>
+				<expression><![CDATA[$F{FECHAFINAL}]]></expression>
+			</element>
+			<element kind="textField" uuid="185a2903-4a37-41ad-92ed-3e4c25529b3d" x="262" y="0" width="106" height="20" fontSize="14.0" textAdjust="StretchHeight" pattern="0'%'" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3f386003-082b-42ef-a1a9-82a7bca8e132"/>
+				<expression><![CDATA[$F{DESCUENTO}]]></expression>
+			</element>
+			<element kind="textField" uuid="fc8ef264-d0ee-4162-8569-92bbb995cdea" x="368" y="0" width="92" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="095c15be-4212-4f17-b7fa-adc79cd9077a"/>
+				<expression><![CDATA[$F{ALCANCE_TIENDA}]]></expression>
+			</element>
+			<element kind="textField" uuid="273079b2-aae5-4cfe-b85a-74ab84c217b6" x="460" y="0" width="92" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="176801f1-bd2d-48bb-9280-907848f8e08f"/>
+				<expression><![CDATA[$F{ALCANCE_CATEGORIA}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="35">
+		<element kind="textField" uuid="6358e2b8-6f78-4d6a-809f-1b5acc5ac035" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" mode="Opaque" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="17f52324-2dc2-4f10-adc1-b63c60155e01" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" mode="Opaque" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="staticText" uuid="070217d9-2fee-42b1-9cc5-290f80c19f27" x="160" y="4" width="210" height="12">
+			<text><![CDATA[GRUPO 2 - Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>

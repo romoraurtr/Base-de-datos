@@ -1,0 +1,157 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Horario_tienda" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="29092ea0-b168-4d28-ba4f-7eb00991219d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ProyectoBD"/>
+	<parameter name="TIENDA" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT t.id_tienda,
+       'IKEA ' || c.nombre AS tienda,
+       p.nombrepais AS pais,
+       t.direccion,
+       CASE h.dia
+           WHEN 'Do' THEN 'Domingo'
+           WHEN 'Lu' THEN 'Lunes'
+           WHEN 'Ma' THEN 'Martes'
+           WHEN 'Mi' THEN 'Miercoles'
+           WHEN 'Ju' THEN 'Jueves'
+           WHEN 'Vi' THEN 'Viernes'
+           WHEN 'Sa' THEN 'Sabado'
+       END AS dia,
+       TO_CHAR(h.horainicio, 'HH24:MI') AS hora_apertura,
+       TO_CHAR(h.horafinal, 'HH24:MI') AS hora_cierre,
+       CASE h.dia
+           WHEN 'Do' THEN 1
+           WHEN 'Lu' THEN 2
+           WHEN 'Ma' THEN 3
+           WHEN 'Mi' THEN 4
+           WHEN 'Ju' THEN 5
+           WHEN 'Vi' THEN 6
+           WHEN 'Sa' THEN 7
+       END AS orden_dia
+FROM tiendas t,
+     ciudades c,
+     paises p,
+     horarios h
+WHERE t.id_pais = c.id_pais
+  AND t.id_ciudad = c.id_ciudad
+  AND c.id_pais = p.paisno
+  AND p.paisno = h.id_pais
+  AND t.id_tienda = $P{TIENDA}
+ORDER BY orden_dia]]></query>
+	<field name="ID_TIENDA" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ID_TIENDA"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_TIENDA"/>
+	</field>
+	<field name="TIENDA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIENDA"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIENDA"/>
+	</field>
+	<field name="PAIS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PAIS"/>
+		<property name="com.jaspersoft.studio.field.label" value="PAIS"/>
+	</field>
+	<field name="DIRECCION" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DIRECCION"/>
+		<property name="com.jaspersoft.studio.field.label" value="DIRECCION"/>
+	</field>
+	<field name="DIA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DIA"/>
+		<property name="com.jaspersoft.studio.field.label" value="DIA"/>
+	</field>
+	<field name="HORA_APERTURA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="HORA_APERTURA"/>
+		<property name="com.jaspersoft.studio.field.label" value="HORA_APERTURA"/>
+	</field>
+	<field name="HORA_CIERRE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="HORA_CIERRE"/>
+		<property name="com.jaspersoft.studio.field.label" value="HORA_CIERRE"/>
+	</field>
+	<background/>
+	<title height="72">
+		<element kind="frame" uuid="5f7c3d22-a101-4cfa-981c-3294974d0754" x="-20" y="-20" width="595" height="92" backcolor="#0058A3" mode="Opaque">
+			<element kind="staticText" uuid="9e38a863-dd29-49cb-8e8b-1569ac8792bf" x="20" y="7" width="280" height="73" forecolor="#FFDB00" fontName="futura&#xa;" fontSize="53.0" bold="true">
+				<text><![CDATA[IKEA]]></text>
+			</element>
+			<element kind="staticText" uuid="7a6a12d3-0e17-44a5-a0f4-fba932407dba" x="280" y="30" width="310" height="40" forecolor="#FFDB00" fontName="futura" fontSize="25.0" bold="false" hTextAlign="Right">
+				<text><![CDATA[Horario de cada tienda]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="13"/>
+	<columnHeader height="21">
+		<element kind="line" uuid="dae3380f-01f0-4262-8a38-d31181442550" x="-20" y="20" width="595" height="1" forecolor="#666666"/>
+		<element kind="staticText" uuid="f87e400c-52e3-46ea-a5ec-64eccda1adbd" x="0" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5f937ebe-84e5-44b4-ae75-7bb4bbdd63f7"/>
+			<text><![CDATA[ID_TIENDA]]></text>
+		</element>
+		<element kind="staticText" uuid="574ac422-184e-414a-bebf-cbdee67a7b27" x="79" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9ebe8e0f-0f25-4ed8-919c-7d2e37bef18d"/>
+			<text><![CDATA[TIENDA]]></text>
+		</element>
+		<element kind="staticText" uuid="7eda95fc-5ae1-420e-8191-043e579471ac" x="158" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a296eb6e-becc-48b8-82a6-9df3c33af3b9"/>
+			<text><![CDATA[PAIS]]></text>
+		</element>
+		<element kind="staticText" uuid="925863a2-7964-45b3-80f7-7d458d73187b" x="237" y="0" width="93" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eed58ff2-a962-4b81-ada7-3f87b9719e55"/>
+			<text><![CDATA[DIRECCION]]></text>
+		</element>
+		<element kind="staticText" uuid="2346cf7e-b926-4416-a38f-ba9fc9040cd7" x="330" y="0" width="65" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0c2fa498-8c09-4c1e-bd9e-95852f411945"/>
+			<text><![CDATA[DIA]]></text>
+		</element>
+		<element kind="staticText" uuid="bc3704fa-97fa-48a7-8d63-588505cd9943" x="395" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c5c1d994-abe8-47fa-a64a-d8ceba846a62"/>
+			<text><![CDATA[APERTURA]]></text>
+		</element>
+		<element kind="staticText" uuid="ac217260-9c32-4674-89bf-ad362263a1e8" x="474" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" mode="Opaque" fontSize="14.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6a9aafcf-58dc-481d-aac5-c14a5da82455"/>
+			<text><![CDATA[CIERRE]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="line" uuid="1658302b-767e-4c1c-aebd-ad56707d4cdc" x="0" y="19" width="555" height="1" positionType="FixRelativeToBottom"/>
+			<element kind="textField" uuid="05d6d089-c1e1-4ae6-ae50-63b833abb47e" x="0" y="0" width="79" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5f937ebe-84e5-44b4-ae75-7bb4bbdd63f7"/>
+				<expression><![CDATA[$F{ID_TIENDA}]]></expression>
+			</element>
+			<element kind="textField" uuid="5c8bc70e-60cf-446c-aa99-85989f46970c" x="79" y="0" width="79" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9ebe8e0f-0f25-4ed8-919c-7d2e37bef18d"/>
+				<expression><![CDATA[$F{TIENDA}]]></expression>
+			</element>
+			<element kind="textField" uuid="41a0e771-c801-4727-a2f1-e3139f180121" x="158" y="0" width="79" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a296eb6e-becc-48b8-82a6-9df3c33af3b9"/>
+				<expression><![CDATA[$F{PAIS}]]></expression>
+			</element>
+			<element kind="textField" uuid="f5663618-ba54-42d6-b075-e1b21ab7d16c" x="237" y="0" width="93" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eed58ff2-a962-4b81-ada7-3f87b9719e55"/>
+				<expression><![CDATA[$F{DIRECCION}]]></expression>
+			</element>
+			<element kind="textField" uuid="4826a8c5-3c4a-4b37-bb46-1f6271718ce3" x="330" y="0" width="65" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0c2fa498-8c09-4c1e-bd9e-95852f411945"/>
+				<expression><![CDATA[$F{DIA}]]></expression>
+			</element>
+			<element kind="textField" uuid="c17e2d09-8c7c-4999-9cf4-b15ccc1b58e8" x="395" y="0" width="79" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c5c1d994-abe8-47fa-a64a-d8ceba846a62"/>
+				<expression><![CDATA[$F{HORA_APERTURA}]]></expression>
+			</element>
+			<element kind="textField" uuid="710c7c72-61bc-41ad-9131-bdecda1d4234" x="474" y="0" width="79" height="20" fontSize="14.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6a9aafcf-58dc-481d-aac5-c14a5da82455"/>
+				<expression><![CDATA[$F{HORA_CIERRE}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="39">
+		<element kind="textField" uuid="6a7a371b-2af4-4d25-ba9b-cc85ce9de929" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" mode="Opaque" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="f32c35ea-0f7b-402a-8f3d-6f349ba50af2" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" mode="Opaque" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="staticText" uuid="e13721aa-eb98-42f4-83ec-7b3ebfa2c131" x="158" y="4" width="202" height="13">
+			<text><![CDATA[Grupo 2 - Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>

@@ -1,0 +1,320 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="factura" language="java" columnCount="1" pageWidth="280" pageHeight="400" columnWidth="260" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="da4f2e82-3b89-4601-a796-619ff56d2b1b" ignorePagination="true">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ProyectoBD"/>
+	<parameter name="FACTURA" class="java.math.BigDecimal"/>
+	<query language="SQL"><![CDATA[SELECT f.numerofactura,
+       TO_CHAR(f.fechahora, 'DD/MM/YYYY HH24:MI') AS fechahora,
+       'IKEA ' || ci.nombre AS tienda,
+       p.nombrepais AS pais,
+       t.direccion,
+       f.numero_caja,
+       cl.nombre || ' ' || cl.apellido || ' ' || cl.segundoapellido AS cliente,
+       cl.docidentidad,
+       CASE afiliacion_vigente(f.id_cliente)
+           WHEN 'S' THEN 'Si'
+           ELSE 'No'
+       END AS afiliado,
+       f.transporte,
+       ci.impuesto AS impuesto_pct,
+       df.id_det_fac,
+       pr.nombre AS producto,
+       df.cantidad,
+       cp.precioeuro AS precio_unitario,
+       calcular_descuento_total(df.id_articulo, f.id_cliente, f.id_tienda) AS descuento_pct,
+       ROUND(cp.precioeuro * df.cantidad * (1 - calcular_descuento_total(df.id_articulo, f.id_cliente, f.id_tienda) / 100), 2) AS subtotal_linea,
+       f.totaleuro AS total_euros,
+       conversion_dolares(f.totaleuro) AS total_dolares
+FROM facturas f,
+     det_facturas df,
+     productos pr,
+     catalogo_productos cp,
+     clientes cl,
+     tiendas t,
+     ciudades ci,
+     paises p
+WHERE f.numerofactura = df.numerofactura
+  AND f.id_tienda = df.id_tienda
+  AND f.numero_caja = df.numero_caja
+  AND df.id_articulo = pr.id_articulo
+  AND df.id_pais = cp.id_pais
+  AND df.id_articulo = cp.id_articulo
+  AND df.fechainicio = cp.fechainicio
+  AND f.id_cliente = cl.id_cliente
+  AND f.id_tienda = t.id_tienda
+  AND t.id_pais = ci.id_pais
+  AND t.id_ciudad = ci.id_ciudad
+  AND ci.id_pais = p.paisno
+AND f.numerofactura = $P{FACTURA}   ORDER BY df.id_det_fac]]></query>
+	<field name="NUMEROFACTURA" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="NUMEROFACTURA"/>
+		<property name="com.jaspersoft.studio.field.label" value="NUMEROFACTURA"/>
+	</field>
+	<field name="FECHAHORA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="FECHAHORA"/>
+		<property name="com.jaspersoft.studio.field.label" value="FECHAHORA"/>
+	</field>
+	<field name="TIENDA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIENDA"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIENDA"/>
+	</field>
+	<field name="PAIS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PAIS"/>
+		<property name="com.jaspersoft.studio.field.label" value="PAIS"/>
+	</field>
+	<field name="DIRECCION" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DIRECCION"/>
+		<property name="com.jaspersoft.studio.field.label" value="DIRECCION"/>
+	</field>
+	<field name="NUMERO_CAJA" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="NUMERO_CAJA"/>
+		<property name="com.jaspersoft.studio.field.label" value="NUMERO_CAJA"/>
+	</field>
+	<field name="CLIENTE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CLIENTE"/>
+		<property name="com.jaspersoft.studio.field.label" value="CLIENTE"/>
+	</field>
+	<field name="DOCIDENTIDAD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DOCIDENTIDAD"/>
+		<property name="com.jaspersoft.studio.field.label" value="DOCIDENTIDAD"/>
+	</field>
+	<field name="AFILIADO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="AFILIADO"/>
+		<property name="com.jaspersoft.studio.field.label" value="AFILIADO"/>
+	</field>
+	<field name="TRANSPORTE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TRANSPORTE"/>
+		<property name="com.jaspersoft.studio.field.label" value="TRANSPORTE"/>
+	</field>
+	<field name="IMPUESTO_PCT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="IMPUESTO_PCT"/>
+		<property name="com.jaspersoft.studio.field.label" value="IMPUESTO_PCT"/>
+	</field>
+	<field name="ID_DET_FAC" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ID_DET_FAC"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_DET_FAC"/>
+	</field>
+	<field name="PRODUCTO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PRODUCTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRODUCTO"/>
+	</field>
+	<field name="CANTIDAD" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="CANTIDAD"/>
+		<property name="com.jaspersoft.studio.field.label" value="CANTIDAD"/>
+	</field>
+	<field name="PRECIO_UNITARIO" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="PRECIO_UNITARIO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRECIO_UNITARIO"/>
+	</field>
+	<field name="DESCUENTO_PCT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="DESCUENTO_PCT"/>
+		<property name="com.jaspersoft.studio.field.label" value="DESCUENTO_PCT"/>
+	</field>
+	<field name="SUBTOTAL_LINEA" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="SUBTOTAL_LINEA"/>
+		<property name="com.jaspersoft.studio.field.label" value="SUBTOTAL_LINEA"/>
+	</field>
+	<field name="TOTAL_EUROS" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="TOTAL_EUROS"/>
+		<property name="com.jaspersoft.studio.field.label" value="TOTAL_EUROS"/>
+	</field>
+	<field name="TOTAL_DOLARES" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="TOTAL_DOLARES"/>
+		<property name="com.jaspersoft.studio.field.label" value="TOTAL_DOLARES"/>
+	</field>
+	<title height="174" splitType="Stretch">
+		<element kind="frame" uuid="36519955-3b19-4633-b51e-92e14831f252" x="0" y="0" width="260" height="48" backcolor="#0058A3" mode="Opaque">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<element kind="staticText" uuid="f0c940af-5888-4fa9-b56b-9052044dae09" x="0" y="1" width="260" height="24" forecolor="#FFDB00" fontName="Futura&#xa;" fontSize="18.0" bold="true" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[IKEA]]></text>
+			</element>
+			<element kind="staticText" uuid="311ab1a8-d0fc-4567-bb8f-57d793e95dac" x="0" y="28" width="260" height="14" forecolor="#FFDB00" fontSize="9.0" bold="true" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[TICKET DE COMPRA]]></text>
+			</element>
+		</element>
+		<element kind="textField" uuid="c50b8b65-fda8-4da0-919f-2709d672a353" x="0" y="54" width="260" height="14" fontName="Courier New" fontSize="9.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA[	$F{TIENDA}]]></expression>
+		</element>
+		<element kind="textField" uuid="f842d75c-00d5-4e49-98d4-fbb1b340fe75" x="0" y="68" width="260" height="14" fontName="Courier New" fontSize="7.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA[$F{DIRECCION}]]></expression>
+		</element>
+		<element kind="textField" uuid="c7911699-117f-4f38-b5a9-3b7a45a0a8f3" x="0" y="98" width="150" height="14" fontName="Courier New" fontSize="8.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Factura #: " + $F{NUMEROFACTURA}]]></expression>
+		</element>
+		<element kind="textField" uuid="6a4c142e-7232-4d58-a366-99d3013a2692" x="150" y="98" width="110" height="14" fontName="Courier New" fontSize="8.0" hTextAlign="Right">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Caja: " + $F{NUMERO_CAJA}]]></expression>
+		</element>
+		<element kind="textField" uuid="a6c8318a-35fb-4de4-bbb1-fc4eec109e33" x="0" y="112" width="260" height="14" fontName="Courier New" fontSize="8.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Fecha: " + $F{FECHAHORA}]]></expression>
+		</element>
+		<element kind="textField" uuid="c503ae55-a29f-4d7c-95e4-879714b0bcb2" x="0" y="126" width="260" height="14" fontName="Courier New" fontSize="8.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Cliente: " + $F{CLIENTE}]]></expression>
+		</element>
+		<element kind="textField" uuid="c7ab9ddd-46a6-4226-ade4-9b946ab17392" x="0" y="140" width="145" height="14" fontName="Courier New" fontSize="8.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Doc: " + $F{DOCIDENTIDAD}]]></expression>
+		</element>
+		<element kind="textField" uuid="2c5d1ff4-47f3-4dde-9f2e-32b9489eba18" x="145" y="140" width="115" height="14" fontName="Courier New" fontSize="8.0" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Afiliado: " + $F{AFILIADO}]]></expression>
+		</element>
+		<element kind="line" uuid="52c5d664-52f6-46a0-9a02-3f0f98345e38" x="20" y="90" width="220" height="1"/>
+		<element kind="line" uuid="b5f6620d-7db1-4180-9cea-325de3f5b198" x="20" y="165" width="221" height="1"/>
+	</title>
+	<columnHeader height="22" splitType="Stretch">
+		<element kind="staticText" uuid="727d20e0-924d-4045-8cd5-bd074ef3e3f9" x="0" y="0" width="30" height="14" fontName="Courier New" fontSize="8.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[CANT]]></text>
+		</element>
+		<element kind="staticText" uuid="b0656e04-b0c1-4829-bb5f-91e4a62db56b" x="32" y="0" width="83" height="14" fontName="Courier New" fontSize="8.0" bold="true">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[PRODUCTO]]></text>
+		</element>
+		<element kind="staticText" uuid="cf94897f-b694-4c2c-ba3d-e413b246ff99" x="117" y="0" width="45" height="14" fontName="Courier New" fontSize="8.0" bold="true" hTextAlign="Right">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[P.U]]></text>
+		</element>
+		<element kind="staticText" uuid="ae8d10df-8bfd-4d0b-8561-f972e126cce1" x="164" y="0" width="36" height="14" fontName="Courier New" fontSize="8.0" bold="true" hTextAlign="Right">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[DESC]]></text>
+		</element>
+		<element kind="staticText" uuid="fd41ecd8-4546-4bfe-a96a-fa187b8e6501" x="202" y="0" width="58" height="14" fontName="Courier New" fontSize="8.0" bold="false" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[SUBTOTAL]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="19" splitType="Stretch">
+			<element kind="textField" uuid="b5b419e7-0004-4ff6-8847-c833220b6613" x="0" y="2" width="30" height="14" fontName="Courier New" fontSize="8.0" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1819a0b1-9c2d-40ad-a26c-fb026bb4a36b"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{CANTIDAD}]]></expression>
+			</element>
+			<element kind="textField" uuid="a926323b-b5e2-4d48-8b5f-9b89dc18d6bb" x="32" y="2" width="83" height="14" fontName="Courier New" fontSize="8.0">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="562354d5-d5da-4fa2-80d8-813d2ceaffa1"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{PRODUCTO}]]></expression>
+			</element>
+			<element kind="textField" uuid="57b563b2-c07b-4f82-8f0b-8399366e29a7" x="117" y="2" width="45" height="14" fontName="Courier New" fontSize="8.0" pattern="#,##0.00" hTextAlign="Right">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7b53a5ff-e27e-4c0f-8823-65e297ef79ce"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{PRECIO_UNITARIO}]]></expression>
+			</element>
+			<element kind="textField" uuid="4122a2e4-8032-439f-bccd-f50f6253171d" x="164" y="2" width="38" height="14" fontName="Courier New" fontSize="8.0" pattern="0'%'" hTextAlign="Right">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0ff41e69-8b59-4757-8ec4-0012517bbd9e"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<expression><![CDATA[$F{DESCUENTO_PCT}]]></expression>
+			</element>
+			<element kind="textField" uuid="c120315a-e060-4076-a941-c8af1f26716c" x="202" y="2" width="58" height="14" fontName="Courier New" fontSize="8.0" pattern="#,##0.00" hTextAlign="Right">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ba7874f2-e853-4a06-8ced-93f45d24fa34"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{SUBTOTAL_LINEA}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="140" splitType="Stretch">
+		<element kind="line" uuid="b82b4a51-1ed3-476d-a5ca-e2e18bdab0ab" x="20" y="1" width="221" height="1"/>
+		<element kind="staticText" uuid="a3f052ad-15f5-4f71-bc59-b4b3ec915d54" x="0" y="14" width="150" height="14" fontName="Courier New" fontSize="8.0" hTextAlign="Left">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Transporte (5%):]]></text>
+		</element>
+		<element kind="textField" uuid="62d56534-e412-4256-b78f-f0409116ece2" x="150" y="14" width="110" height="14" fontName="Courier New" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA[$F{TRANSPORTE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="c7c12b3b-c97b-4646-ab06-f56c79039ba2" x="0" y="28" width="150" height="12" fontName="Courier New" fontSize="8.0">
+			<text><![CDATA[Impuesto:]]></text>
+		</element>
+		<element kind="textField" uuid="dffeb7ea-58be-4f39-b89e-5bc08e9ef8e3" x="150" y="28" width="110" height="12" fontName="Courier New" fontSize="8.0" pattern="0'%'" hTextAlign="Right">
+			<expression><![CDATA[$F{IMPUESTO_PCT}]]></expression>
+		</element>
+		<element kind="line" uuid="6e696bae-62cb-423d-b937-0209e1f77a99" x="21" y="44" width="221" height="1"/>
+		<element kind="staticText" uuid="0ec71d5d-4a9c-485a-82ec-edcb8aa3ee82" x="0" y="58" width="130" height="12" fontName="Courier New&#xa;" bold="true">
+			<text><![CDATA[TOTAL EUR:]]></text>
+		</element>
+		<element kind="textField" uuid="f5daba9b-a9f5-47ec-902a-f04dadea152b" x="132" y="58" width="128" height="12" fontName="Courier New" pattern="#,##0.00 €" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$F{TOTAL_EUROS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="405656c0-4327-4ab3-9921-f708da2076bf" x="0" y="70" width="130" height="20" fontName="Courier New" bold="true">
+			<text><![CDATA[TOTAL USD:]]></text>
+		</element>
+		<element kind="textField" uuid="c583ed3f-ab2b-4a78-9e85-02421be280ea" x="130" y="70" width="130" height="20" fontName="Courier New" pattern="$ #,##0.00" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$F{TOTAL_DOLARES}]]></expression>
+		</element>
+		<element kind="line" uuid="1e63c52a-b8fb-417e-9030-89a686bb4186" x="19" y="89" width="221" height="1"/>
+		<element kind="staticText" uuid="ad94c7b1-0ef1-499d-92cc-1b9459d515e9" x="21" y="110" width="216" height="20" hTextAlign="Center">
+			<text><![CDATA[Grupo 2 - Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+	</summary>
+</jasperReport>

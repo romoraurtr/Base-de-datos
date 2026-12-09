@@ -1,0 +1,188 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Ficha_producto" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ef3a3ab3-9c60-4a01-b81a-1f3fe3cce87f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ProyectoBD"/>
+	<parameter name="ARTICULO" class="java.math.BigDecimal"/>
+	<query language="SQL"><![CDATA[SELECT pr.id_articulo,
+       pr.nombre AS producto,
+       pr.caracteristicas,
+       pr.instruccionesuso,
+       pr.montaje,
+       NVL((SELECT LISTAGG(c.nombre, ', ') WITHIN GROUP (ORDER BY c.nombre)
+            FROM prod_cat pc, categorias c
+            WHERE pc.id_articulo = pr.id_articulo
+              AND pc.id_categorias = c.id_categorias),
+           'Sin categoria') AS categoria,
+       NVL((SELECT LISTAGG(d.nombre || ' ' || d.apellido, ', ') WITHIN GROUP (ORDER BY d.apellido)
+            FROM pro_dis pd, disenadores d
+            WHERE pd.id_articulo = pr.id_articulo
+              AND pd.id_disenador = d.id_disenador),
+           'No especificado') AS disenadores,
+       NVL((SELECT LISTAGG(pa.nombrepais || ': ' || cp.precioeuro || ' EUR / $' || conversion_dolares(cp.precioeuro), '  |  ')
+                   WITHIN GROUP (ORDER BY pa.nombrepais)
+            FROM catalogo_productos cp, paises pa
+            WHERE cp.id_articulo = pr.id_articulo
+              AND cp.id_pais = pa.paisno
+              AND cp.fechafin IS NULL),
+           'No disponible en catalogo vigente') AS precios_vigentes,
+       NVL((SELECT LISTAGG(p2.nombre, ', ') WITHIN GROUP (ORDER BY p2.nombre)
+            FROM productos_relacionados rel, productos p2
+            WHERE rel.id_articulo = pr.id_articulo
+              AND rel.id_articulo_rel = p2.id_articulo
+              AND rel.tipo = 'complemento'),
+           'Ninguno') AS complementarios,
+       NVL((SELECT LISTAGG(p2.nombre, ', ') WITHIN GROUP (ORDER BY p2.nombre)
+            FROM productos_relacionados rel, productos p2
+            WHERE rel.id_articulo = pr.id_articulo
+              AND rel.id_articulo_rel = p2.id_articulo
+              AND rel.tipo = 'similar'),
+           'Ninguno') AS similares
+FROM productos pr WHERE pr.id_articulo = $P{ARTICULO}]]></query>
+	<field name="ID_ARTICULO" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ID_ARTICULO"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_ARTICULO"/>
+	</field>
+	<field name="PRODUCTO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PRODUCTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRODUCTO"/>
+	</field>
+	<field name="CARACTERISTICAS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CARACTERISTICAS"/>
+		<property name="com.jaspersoft.studio.field.label" value="CARACTERISTICAS"/>
+	</field>
+	<field name="INSTRUCCIONESUSO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="INSTRUCCIONESUSO"/>
+		<property name="com.jaspersoft.studio.field.label" value="INSTRUCCIONESUSO"/>
+	</field>
+	<field name="MONTAJE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MONTAJE"/>
+		<property name="com.jaspersoft.studio.field.label" value="MONTAJE"/>
+	</field>
+	<field name="CATEGORIA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CATEGORIA"/>
+		<property name="com.jaspersoft.studio.field.label" value="CATEGORIA"/>
+	</field>
+	<field name="DISENADORES" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DISENADORES"/>
+		<property name="com.jaspersoft.studio.field.label" value="DISENADORES"/>
+	</field>
+	<field name="PRECIOS_VIGENTES" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PRECIOS_VIGENTES"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRECIOS_VIGENTES"/>
+	</field>
+	<field name="COMPLEMENTARIOS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="COMPLEMENTARIOS"/>
+		<property name="com.jaspersoft.studio.field.label" value="COMPLEMENTARIOS"/>
+	</field>
+	<field name="SIMILARES" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="SIMILARES"/>
+		<property name="com.jaspersoft.studio.field.label" value="SIMILARES"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="frame" uuid="dad31ab1-6fda-49c2-97ec-f64a11f87c93" x="-20" y="-20" width="595" height="92" forecolor="#FFDB00" backcolor="#0058A3" mode="Opaque">
+			<element kind="staticText" uuid="b9ac2a56-e0e4-4081-abc1-d95007afb853" x="40" y="14" width="260" height="72" forecolor="#FFDB00" mode="Transparent" markup="none" fontName="futura&#xa;&#xa;utura" fontSize="53.0" bold="true" italic="false" underline="false">
+				<text><![CDATA[IKEA]]></text>
+			</element>
+			<element kind="staticText" uuid="57ec4809-5435-4d84-8674-0add1db88d0c" x="357" y="27" width="183" height="46" forecolor="#FFDB00" fontName="futura&#xa;" fontSize="25.0" bold="false" hTextAlign="Right">
+				<text><![CDATA[Ficha producto]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="66" splitType="Stretch">
+		<element kind="textField" uuid="a40ee84e-15e7-4d7d-9fd8-19572f7b0582" x="10" y="-35" width="490" height="80" forecolor="#0058A3" fontName="futura&#xa;" fontSize="60.0" bold="true">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0c714d2f-240b-4d6e-8421-3cb592201fea"/>
+			<expression><![CDATA[$F{PRODUCTO}]]></expression>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="551" splitType="Stretch">
+			<element kind="rectangle" uuid="981a1bc6-6a3b-459c-97a8-1c0ba4f86e83" x="0" y="-10" width="561" height="51" backcolor="#8F8D8D"/>
+			<element kind="staticText" uuid="bcb5ea11-612d-4878-887f-7000aaf45b02" x="10" y="0" width="130" height="30" fontName="futura&#xa;" fontSize="20.0">
+				<text><![CDATA[# Articulo:]]></text>
+			</element>
+			<element kind="textField" uuid="80e290b1-884b-42df-b4c6-ece418e8492e" x="110" y="5" width="170" height="25" fontName="futura&#xa;" fontSize="15.0">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="00164013-b24b-4177-a18a-bda1b08929c7"/>
+				<expression><![CDATA[$F{ID_ARTICULO}]]></expression>
+			</element>
+			<element kind="staticText" uuid="e4ff5fba-12f4-4d35-a727-ebe15efc07a8" x="241" y="0" width="108" height="41" fontName="futura&#xa;" fontSize="20.0">
+				<text><![CDATA[Categoria:]]></text>
+			</element>
+			<element kind="textField" uuid="948b2fb1-4968-4a2e-b4c2-e84bf2492aa6" x="340" y="5" width="221" height="30" fontName="futura&#xa;" fontSize="15.0" textAdjust="StretchHeight" blankWhenNull="false">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7b892852-e79b-4e16-b770-39c818b6cde4"/>
+				<expression><![CDATA[$F{CATEGORIA}]]></expression>
+			</element>
+			<element kind="staticText" uuid="2aceca38-1561-4c0a-ba08-ffaa89f16547" x="0" y="50" width="561" height="45" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Precios vigentes (EUR/USD):]]></text>
+			</element>
+			<element kind="textField" uuid="7f5207ba-ed48-43e5-8c8d-04d81e190c15" x="0" y="80" width="561" height="30" fontName="futura&#xa;" fontSize="15.0" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c6f326cf-fb43-45a8-b8df-b97f6934b5d6"/>
+				<expression><![CDATA[$F{PRECIOS_VIGENTES}]]></expression>
+			</element>
+			<element kind="line" uuid="e1e1040b-0043-4599-a404-8af82b4b098a" x="20" y="110" width="524" height="1"/>
+			<element kind="staticText" uuid="bf0c8656-1e9c-48ca-ab20-de98f05813f6" x="2" y="120" width="561" height="30" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Caracteristicas:]]></text>
+			</element>
+			<element kind="textField" uuid="4106f9c4-2ba5-44dd-bd76-e9f54d06f58c" x="2" y="150" width="561" height="60" fontName="futura&#xa;" fontSize="15.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0a52085b-0ec9-4b20-8ffb-06a1ec057c45"/>
+				<expression><![CDATA[$F{CARACTERISTICAS}]]></expression>
+			</element>
+			<element kind="line" uuid="efa9fa23-8e31-4d26-9c67-4c604ad7bbc0" x="22" y="208" width="521" height="2"/>
+			<element kind="staticText" uuid="d36732d6-6059-4f0d-8179-9a575cfd1108" x="0" y="220" width="561" height="30" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Diseñadores:]]></text>
+			</element>
+			<element kind="textField" uuid="aa05717a-5419-4bd2-88b3-203f9bd1975a" x="0" y="250" width="560" height="30" fontName="futura&#xa;" fontSize="15.0" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d4bf7c4f-db5c-40c9-bf6f-8d08cc4a22b3"/>
+				<expression><![CDATA[$F{DISENADORES}]]></expression>
+			</element>
+			<element kind="staticText" uuid="12b61def-e130-4e99-86c8-203ff24a57af" x="0" y="290" width="561" height="30" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Instrucciones de uso y cuidado:]]></text>
+			</element>
+			<element kind="line" uuid="aaddd01a-c7dc-4f6d-9a0c-b1013854b897" x="20" y="280" width="521" height="1"/>
+			<element kind="textField" uuid="71e6b138-38d8-46bd-8f94-3e275d4b3455" x="0" y="320" width="560" height="50" fontName="futura&#xa;" fontSize="15.0" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee023c7d-c231-4c62-a45d-e240f4ecee75"/>
+				<expression><![CDATA[$F{INSTRUCCIONESUSO}]]></expression>
+			</element>
+			<element kind="line" uuid="a22ad898-d40a-4a89-a05f-adb496cc7eae" x="20" y="380" width="521" height="1"/>
+			<element kind="staticText" uuid="adf93a8a-bee9-40bc-a121-de3f46c17f05" x="0" y="401" width="150" height="30" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Montaje:]]></text>
+			</element>
+			<element kind="staticText" uuid="b7fe3ca8-1bac-4a9d-84d8-35daeb4491ee" x="158" y="380" width="212" height="70" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Productos complementarios:]]></text>
+			</element>
+			<element kind="staticText" uuid="f06c09cc-b81b-4f8d-aa40-577f09ef1385" x="368" y="381" width="195" height="70" fontName="futura&#xa;" fontSize="20.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[Productos similares:]]></text>
+			</element>
+			<element kind="line" uuid="6137eab5-7053-4870-a337-89fccc2ec2ca" x="150" y="380" width="1" height="160"/>
+			<element kind="line" uuid="fc049e60-89b5-4366-ac01-c0b0bee0de1e" x="380" y="380" width="1" height="160"/>
+			<element kind="textField" uuid="f4d642e6-0fe0-40cd-a995-65a6c3d5654a" x="20" y="445" width="120" height="45" fontName="futura&#xa;" fontSize="15.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="df466f2b-24dc-41ca-957c-c671a8e31d32"/>
+				<expression><![CDATA[$F{MONTAJE}]]></expression>
+			</element>
+			<element kind="textField" uuid="84e2dcba-7445-436f-97fd-b460f43860c4" x="170" y="450" width="198" height="50" fontName="futura" fontSize="15.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5fec70d0-e74e-4c26-b60d-6938b405169d"/>
+				<expression><![CDATA[$F{COMPLEMENTARIOS}]]></expression>
+			</element>
+			<element kind="textField" uuid="55408920-bbca-40f0-9a03-5ca66ce06cea" x="390" y="452" width="160" height="30" fontName="futura&#xa;" fontSize="15.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="909b0d00-33a6-474b-a328-1b8a35230ee0"/>
+				<expression><![CDATA[$F{SIMILARES}]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="57" splitType="Stretch">
+		<element kind="textField" uuid="02494871-ad6b-4383-addd-0def5bbfc35d" x="30" y="21" width="100" height="13" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="1ad584c8-e0c2-4303-8570-c54eeaee7b32" x="190" y="21" width="210" height="12">
+			<text><![CDATA[GRUPO 2 - Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+		<element kind="textField" uuid="5f69bdb0-6c2a-4707-bbf0-1d697a160be1" x="30" y="21" width="515" height="13" backcolor="#E6E6E6" mode="Opaque" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="staticText" uuid="3871dc3d-fe68-4ea1-af83-c14e647cd585" x="170" y="20" width="200" height="13">
+			<text><![CDATA[GRUPO 2 - Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+	</pageFooter>
+</jasperReport>

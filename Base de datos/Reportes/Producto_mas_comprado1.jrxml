@@ -1,0 +1,189 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Producto_mas_comprado1" language="java" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8798d537-06fa-4aa4-a3b9-17edd3d6a060">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ProyectoBD"/>
+	<parameter name="ANIO" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[Integer.valueOf(2025)]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT pa.nombrepais AS pais,
+       c.nombre AS ciudad,
+       p.id_articulo,
+       p.nombre AS producto,
+       sum(d.cantidad) AS unidades
+FROM det_facturas d, facturas f, tiendas t, ciudades c, paises pa, productos p
+WHERE d.numerofactura = f.numerofactura
+AND d.id_tienda = f.id_tienda
+AND d.numero_caja = f.numero_caja
+AND f.id_tienda = t.id_tienda
+AND t.id_pais = c.id_pais
+AND t.id_ciudad = c.id_ciudad
+AND c.id_pais = pa.paisno
+AND d.id_articulo = p.id_articulo
+AND extract(year from f.fechahora) = $P{ANIO}
+GROUP BY pa.nombrepais, c.id_pais, c.id_ciudad, c.nombre, p.id_articulo, p.nombre
+HAVING sum(d.cantidad) = (SELECT max(sum(d2.cantidad))
+                          FROM det_facturas d2, facturas f2, tiendas t2
+                          WHERE d2.numerofactura = f2.numerofactura
+                          AND d2.id_tienda = f2.id_tienda
+                          AND d2.numero_caja = f2.numero_caja
+                          AND f2.id_tienda = t2.id_tienda
+                          AND t2.id_pais = c.id_pais
+                          AND t2.id_ciudad = c.id_ciudad
+                          AND extract(year from f2.fechahora) = $P{ANIO}
+                          GROUP BY d2.id_articulo)
+ORDER BY pais, ciudad, producto]]></query>
+	<field name="PAIS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PAIS"/>
+		<property name="com.jaspersoft.studio.field.label" value="PAIS"/>
+	</field>
+	<field name="CIUDAD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CIUDAD"/>
+		<property name="com.jaspersoft.studio.field.label" value="CIUDAD"/>
+	</field>
+	<field name="ID_ARTICULO" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ID_ARTICULO"/>
+		<property name="com.jaspersoft.studio.field.label" value="ID_ARTICULO"/>
+	</field>
+	<field name="PRODUCTO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PRODUCTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRODUCTO"/>
+	</field>
+	<field name="UNIDADES" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="UNIDADES"/>
+		<property name="com.jaspersoft.studio.field.label" value="UNIDADES"/>
+	</field>
+	<group name="PAIS">
+		<expression><![CDATA[$F{PAIS}]]></expression>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="90" splitType="Stretch">
+		<element kind="rectangle" uuid="0d09ec1c-ebda-4dcc-8e16-32e84d2ac4bb" x="0" y="-20" width="555" height="99" forecolor="#0058A3" backcolor="#0058A3">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="f971235b-2b08-4793-8d2a-51f6006dfea2" x="50" y="5" width="200" height="45" forecolor="#FFDA1A" printWhenGroupChanges="CATEGORIA" fontName="DejaVu Sans" fontSize="30.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[IKEA]]></text>
+		</element>
+		<element kind="textField" uuid="b022ef3c-4bdd-4197-8b43-f55cfef76f6d" x="110" y="50" width="430" height="22" forecolor="#FFDA1A" fontName="DejaVu Sans" fontSize="13.0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Producto más comprado por ciudad – Año " + $P{ANIO}]]></expression>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<columnHeader height="38" splitType="Stretch">
+		<element kind="staticText" uuid="015a2285-1ec6-47ca-ac59-fddf2091382d" x="0" y="0" width="120" height="25" forecolor="#0058A3" backcolor="#D9E6F2" fontName="#0058A3DejaVu Sans">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Ciudad]]></text>
+		</element>
+		<element kind="staticText" uuid="d0e9f805-19fe-4be5-9c48-395a5a6ab76c" x="120" y="0" width="90" height="25" forecolor="#0058A3" backcolor="#D9E6F2" fontName="#0058A3DejaVu Sans">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[# Articulo]]></text>
+		</element>
+		<element kind="staticText" uuid="d9a6c164-2947-4d27-967d-5230a975fe9e" x="210" y="0" width="225" height="25" forecolor="#0058A3" backcolor="#D9E6F2" fontName="#0058A3DejaVu Sans">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Producto ]]></text>
+		</element>
+		<element kind="staticText" uuid="a381e82a-e608-4fd2-9540-208140dc2fa9" x="435" y="0" width="120" height="25" forecolor="#0058A3" backcolor="#D9E6F2" fontName="#0058A3DejaVu Sans">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Unidades vendidas]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="51" splitType="Stretch">
+			<element kind="textField" uuid="aa06da09-4347-401a-a8aa-7a10cacb7407" x="0" y="5" width="120" height="20" printRepeatedValues="false">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c98fcde4-2ab8-42e7-bbbc-82032dd9f44c"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{CIUDAD}]]></expression>
+			</element>
+			<element kind="textField" uuid="8cb2f8f7-7951-47b4-9308-5e0a4e8a848e" x="120" y="5" width="90" height="20" pattern="#0">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dab8813c-1db4-4432-b72d-6f25196dd2d3"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<expression><![CDATA[$F{ID_ARTICULO}]]></expression>
+			</element>
+			<element kind="textField" uuid="c65ee9bf-15f6-47e2-928b-fca8b290a977" x="210" y="5" width="225" height="20">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dc7c5eb2-78c7-4d5a-94d7-770518f53301"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{PRODUCTO}]]></expression>
+			</element>
+			<element kind="textField" uuid="248a61e7-429e-4ffe-8baa-d6e763c49df2" x="435" y="5" width="120" height="20">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6918ea67-180c-42ed-b77b-1e6f87727b8a"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{UNIDADES}]]></expression>
+			</element>
+			<element kind="line" uuid="b169eb8b-0021-4515-8758-57805c32f399" x="0" y="28" width="555" height="1" positionType="Float" printWhenGroupChanges="CATEGORIA">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="25" splitType="Stretch">
+		<element kind="staticText" uuid="ff3b982f-e096-4336-8413-76bf0c13cdc2" x="0" y="2" width="555" height="20" backcolor="#E6E6E6" fontSize="9.0" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[GRUPO 2 – Rodrigo Moraurt/Alan Ovalles]]></text>
+		</element>
+		<element kind="textField" uuid="403b5bc0-14ff-4002-97c5-92182ad6aabe" x="375" y="0" width="100" height="20" hTextAlign="Right">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="def0b143-6b50-4e8a-be13-8ebca5670002" x="475" y="0" width="80" height="20" evaluationTime="Report" hTextAlign="Left">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA[" of " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+	<noData height="56">
+		<element kind="textField" uuid="749813cc-3a5c-4717-92b9-d5833339e7cd" x="0" y="10" width="555" height="25">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<expression><![CDATA["No hay compras registradas en el año " + $P{ANIO}]]></expression>
+		</element>
+	</noData>
+</jasperReport>
